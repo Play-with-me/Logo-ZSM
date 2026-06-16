@@ -14,21 +14,35 @@
           <div class="fog fog-a"></div>
           <div class="fog fog-b"></div>
           <div class="fog fog-c"></div>
+          <div class="vignette"></div>
           <canvas id="particles" class="particles"></canvas>
         </div>
 
         <div class="lightning-layer" aria-hidden="true">
+          <div class="distant-pulse"></div>
+          <div class="seed-spark">
+            <span></span>
+          </div>
+          <div class="volumetric-rays rays-left"></div>
+          <div class="volumetric-rays rays-right"></div>
           <svg class="lightning lightning-sweep" viewBox="0 0 1600 900" preserveAspectRatio="none">
             <path id="sweepBolt" d="M-80 465 C145 380 225 535 388 442 S635 330 805 455 S1090 540 1280 418 S1515 360 1680 428" />
+            <path class="branch branch-a" d="M435 438 C385 385 346 344 288 304" />
+            <path class="branch branch-b" d="M808 455 C862 394 918 360 982 307" />
+            <path class="branch branch-c" d="M1095 538 C1158 584 1217 626 1285 692" />
+            <path class="branch branch-d" d="M620 362 C564 318 530 278 493 226" />
           </svg>
           <svg class="lightning lightning-x" viewBox="0 0 1600 900" preserveAspectRatio="none">
             <path class="x-bolt x-bolt-a" d="M595 185 C710 322 825 445 1007 713" />
             <path class="x-bolt x-bolt-b" d="M1015 196 C862 350 760 488 594 717" />
             <path class="x-bolt x-bolt-c" d="M682 252 C756 362 842 488 940 640" />
+            <path class="x-arc x-arc-a" d="M704 346 C748 308 790 302 835 354" />
+            <path class="x-arc x-arc-b" d="M788 540 C842 572 888 573 948 520" />
           </svg>
           <div class="bloom bloom-sweep"></div>
           <div class="bloom bloom-center"></div>
           <div class="shockwave"></div>
+          <div class="fragment-layer" id="fragmentLayer"></div>
         </div>
 
         <section class="logo-stage">
@@ -39,6 +53,7 @@
           <h1 class="clan-title" id="clanTitle">TENVYX CLAN</h1>
           <p class="tagline" id="tagline">Rise Beyond Limits</p>
         </section>
+        <div class="blackout"></div>
       </div>
     </main>
 

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TNX Clan Cinematic Intro</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="intro" aria-label="TNX Clan cinematic intro">
+      <div class="camera" id="camera">
+        <div class="atmosphere">
+          <div class="fog fog-a"></div>
+          <div class="fog fog-b"></div>
+          <div class="fog fog-c"></div>
+          <canvas id="particles" class="particles"></canvas>
+        </div>
+
+        <div class="lightning-layer" aria-hidden="true">
+          <svg class="lightning lightning-sweep" viewBox="0 0 1600 900" preserveAspectRatio="none">
+            <path id="sweepBolt" d="M-80 465 C145 380 225 535 388 442 S635 330 805 455 S1090 540 1280 418 S1515 360 1680 428" />
+          </svg>
+          <svg class="lightning lightning-x" viewBox="0 0 1600 900" preserveAspectRatio="none">
+            <path class="x-bolt x-bolt-a" d="M595 185 C710 322 825 445 1007 713" />
+            <path class="x-bolt x-bolt-b" d="M1015 196 C862 350 760 488 594 717" />
+            <path class="x-bolt x-bolt-c" d="M682 252 C756 362 842 488 940 640" />
+          </svg>
+          <div class="bloom bloom-sweep"></div>
+          <div class="bloom bloom-center"></div>
+          <div class="shockwave"></div>
+        </div>
+
+        <section class="logo-stage">
+          <div id="logoMount" class="logo-mount" aria-hidden="true"></div>
+        </section>
+
+        <section class="titles" aria-label="TNX Clan">
+          <h1 class="clan-title" id="clanTitle">TENVYX CLAN</h1>
+          <p class="tagline" id="tagline">Rise Beyond Limits</p>
+        </section>
+      </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

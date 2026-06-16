@@ -1,0 +1,300 @@
+:root {
+  --red: #b01626;
+  --red-hot: #ff263d;
+  --dark: #030305;
+  --ash: #9da0a7;
+  --white: #f5f0ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  display: grid;
+  place-items: center;
+}
+
+.intro {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 52% 45%, rgba(176, 22, 38, 0.12), transparent 24%),
+    radial-gradient(circle at 18% 55%, rgba(176, 22, 38, 0.07), transparent 28%),
+    linear-gradient(145deg, #000 0%, #050508 45%, #010102 100%);
+  isolation: isolate;
+}
+
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform, filter;
+}
+
+.atmosphere,
+.lightning-layer,
+.logo-stage,
+.titles {
+  position: absolute;
+  inset: 0;
+}
+
+.atmosphere {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 62%, rgba(255, 255, 255, 0.055), transparent 30%),
+    radial-gradient(circle at 50% 50%, transparent 0 38%, rgba(0, 0, 0, 0.5) 76%);
+}
+
+.fog {
+  position: absolute;
+  width: 95vmax;
+  height: 42vmax;
+  left: 50%;
+  top: 50%;
+  opacity: 0.2;
+  filter: blur(42px);
+  mix-blend-mode: screen;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(ellipse at 35% 50%, rgba(150, 154, 164, 0.28), transparent 58%),
+    radial-gradient(ellipse at 64% 48%, rgba(72, 75, 84, 0.22), transparent 60%);
+  animation: fogDrift 18s ease-in-out infinite alternate;
+}
+
+.fog-a {
+  transform: translate(-57%, -47%) rotate(-6deg);
+}
+
+.fog-b {
+  top: 38%;
+  opacity: 0.14;
+  transform: translate(-44%, -53%) rotate(8deg) scale(1.1);
+  animation-duration: 24s;
+}
+
+.fog-c {
+  top: 64%;
+  opacity: 0.11;
+  transform: translate(-51%, -46%) rotate(2deg) scale(0.92);
+  animation-duration: 21s;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lightning-layer {
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.lightning {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 38, 61, 0.95))
+    drop-shadow(0 0 28px rgba(176, 22, 38, 0.85))
+    drop-shadow(0 0 64px rgba(176, 22, 38, 0.42));
+}
+
+.lightning path {
+  fill: none;
+  stroke: var(--red-hot);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lightning-sweep path {
+  stroke-width: 9;
+}
+
+.lightning-x path {
+  stroke-width: 13;
+}
+
+.x-bolt-c {
+  stroke-width: 5;
+  opacity: 0.8;
+}
+
+.bloom {
+  position: absolute;
+  width: 34vmax;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 38, 61, 0.55), rgba(176, 22, 38, 0.2) 34%, transparent 67%);
+  filter: blur(18px);
+  transform: translate(-50%, -50%) scale(0.35);
+}
+
+.bloom-sweep {
+  width: 56vmax;
+}
+
+.shockwave {
+  position: absolute;
+  width: min(48vw, 48vh);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  border: 1px solid rgba(255, 38, 61, 0.72);
+  border-radius: 50%;
+  box-shadow: 0 0 36px rgba(176, 22, 38, 0.5), inset 0 0 32px rgba(176, 22, 38, 0.24);
+  transform: translate(-50%, -50%) scale(0.18);
+}
+
+.logo-stage {
+  display: grid;
+  place-items: center;
+  padding-bottom: clamp(4rem, 9vh, 7rem);
+  perspective: 1200px;
+}
+
+.logo-mount {
+  width: min(68vw, 1060px);
+  aspect-ratio: 1107 / 691;
+  opacity: 0;
+  transform: scale(0.94);
+  transform-origin: center;
+  filter:
+    drop-shadow(0 0 0 rgba(176, 22, 38, 0))
+    drop-shadow(0 0 0 rgba(255, 38, 61, 0));
+  will-change: transform, filter, opacity;
+}
+
+.logo-mount svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.logo-mount path {
+  transform-box: fill-box;
+  transform-origin: center;
+  vector-effect: non-scaling-stroke;
+}
+
+.petal-clone {
+  filter:
+    drop-shadow(0 0 10px rgba(255, 38, 61, 0.78))
+    drop-shadow(0 0 28px rgba(176, 22, 38, 0.44));
+}
+
+.draw-path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.titles {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: 0.6rem;
+  padding-bottom: clamp(2.4rem, 6vh, 4.3rem);
+  pointer-events: none;
+}
+
+.clan-title,
+.tagline {
+  margin: 0;
+  opacity: 0;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 12px rgba(255, 38, 61, 0.35),
+    0 0 32px rgba(176, 22, 38, 0.32);
+}
+
+.clan-title {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.2rem, 0.9vw, 0.78rem);
+  min-height: 1.2em;
+  font-size: clamp(1.8rem, 4.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.clan-title span {
+  display: inline-block;
+  min-width: 0.24em;
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(22px) scale(0.92);
+}
+
+.tagline {
+  font-size: clamp(0.82rem, 1.35vw, 1.38rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: none;
+  color: rgba(245, 240, 234, 0.78);
+  filter: blur(12px);
+  transform: translateY(24px);
+}
+
+.spark {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  left: var(--x);
+  top: var(--y);
+  opacity: 0;
+  border-radius: 50%;
+  background: #ff4054;
+  box-shadow: 0 0 10px #ff263d, 0 0 22px rgba(176, 22, 38, 0.75);
+  transform: translate(-50%, -50%);
+}
+
+@keyframes fogDrift {
+  from {
+    translate: -2.8% -1.2%;
+  }
+
+  to {
+    translate: 3.2% 1.7%;
+  }
+}
+
+@media (max-aspect-ratio: 4 / 3) {
+  .logo-mount {
+    width: min(91vw, 760px);
+  }
+
+  .logo-stage {
+    padding-bottom: 7rem;
+  }
+
+  .clan-title {
+    font-size: clamp(1.65rem, 8vw, 3.8rem);
+  }
+}
